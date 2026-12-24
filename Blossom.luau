@@ -17,7 +17,7 @@
 	Every element returns an object with .Value and :Set(value, silent).
 
 	Options for Blossom.new: Title, Script, Build, Theme, MenuKey, Font (a font family string),
-	Icon (logo, watermark and phone button), Size and MinSize (Vector2), Resizable (default true). Window:SetSize(width, height) resizes from code.
+	Icon (logo and watermark), ButtonText (phone button), Size and MinSize (Vector2), Resizable (default true). Window:SetSize(width, height) resizes from code.
 ]]
 
 local Players = game:GetService("Players")
@@ -3085,9 +3085,17 @@ end
 -- Phones have no Right Shift, so they get a button that can be tapped or dragged.
 function Window:_buildTouchButton(options)
 	local button = new("TextButton", {
-		Bg = "Background", Position = Offset(14, 70), Size = Offset(44, 44), Radius = FULL, Border = "Outline", ZIndex = 60,
+		Position = Offset(14, 70), Size = Offset(72, 40), Radius = 9, BackgroundTransparency = 0, ZIndex = 60,
 	}, self.Screen)
-	makeIcon(button, options.Icon or "logo", 24, "Accent", "Background", { Position = Offset(10, 10) })
+	button.BackgroundColor3 = Color3.fromRGB(11, 16, 30)
+	local outline = new("UIStroke", { Thickness = 2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, button)
+	outline.Color = Color3.fromRGB(90, 135, 185)
+	local caption = new("TextLabel", {
+		Size = Dim2(1, 0, 1, 0), Text = options.ButtonText or "Menu", TextSize = 17, ZIndex = 61,
+	}, button)
+	caption.TextColor3 = Color3.new(1, 1, 1)
+	caption.TextXAlignment = Enum.TextXAlignment.Center
+	caption.TextYAlignment = Enum.TextYAlignment.Center
 	button.InputBegan:Connect(function(input)
 		if not isClick(input) then return end
 		local start, origin, moved = mousePos(), button.Position, false
